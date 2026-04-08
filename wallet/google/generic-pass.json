@@ -1,0 +1,86 @@
+{
+  "iss": "issuer@example.com",
+  "aud": "google",
+  "typ": "savetowallet",
+  "payload": {
+    "genericClasses": [
+      {
+        "id": "issuer.houseReserveMembership",
+        "classTemplateInfo": {
+          "cardTemplateOverride": {
+            "cardRowTemplateInfos": [
+              {
+                "twoItems": {
+                  "startItem": {
+                    "firstValue": {
+                      "fields": [
+                        {
+                          "fieldPath": "object.textModulesData['access'].body"
+                        }
+                      ]
+                    }
+                  },
+                  "endItem": {
+                    "firstValue": {
+                      "fields": [
+                        {
+                          "fieldPath": "object.textModulesData['tier'].body"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "genericObjects": [
+      {
+        "id": "issuer.houseReserveMembership.HR-10284",
+        "classId": "issuer.houseReserveMembership",
+        "state": "ACTIVE",
+        "heroImage": {
+          "sourceUri": {
+            "uri": "https://example.com/member-hero.png"
+          }
+        },
+        "cardTitle": {
+          "defaultValue": {
+            "language": "en-US",
+            "value": "House Reserve"
+          }
+        },
+        "header": {
+          "defaultValue": {
+            "language": "en-US",
+            "value": "Avery Stone"
+          }
+        },
+        "subheader": {
+          "defaultValue": {
+            "language": "en-US",
+            "value": "Founding Member"
+          }
+        },
+        "barcode": {
+          "type": "QR_CODE",
+          "value": "member:HR-10284"
+        },
+        "textModulesData": [
+          {
+            "id": "access",
+            "header": "Access",
+            "body": "All studios + conference rooms"
+          },
+          {
+            "id": "tier",
+            "header": "Tier",
+            "body": "Founding"
+          }
+        ]
+      }
+    ]
+  }
+}

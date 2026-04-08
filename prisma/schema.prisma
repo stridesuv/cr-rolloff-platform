@@ -1,0 +1,1197 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum UserStatus {
+  INVITED
+  ACTIVE
+  SUSPENDED
+  ARCHIVED
+}
+
+enum CustomerType {
+  HOMEOWNER
+  CONTRACTOR
+  COMMERCIAL
+}
+
+enum ServiceType {
+  DELIVERY
+  PICKUP
+  SWAP
+  DUMP_RUN
+  RELOCATE
+  EMERGENCY_HAUL
+}
+
+enum OrderStatus {
+  DRAFT
+  QUOTED
+  PENDING_PAYMENT
+  CONFIRMED
+  SCHEDULED
+  DISPATCHED
+  EN_ROUTE
+  ARRIVED
+  DELIVERED
+  ACTIVE_RENTAL
+  PICKUP_REQUESTED
+  SWAP_REQUESTED
+  RELOCATE_REQUESTED
+  COMPLETED
+  FAILED_ATTEMPT
+  CANCELED
+}
+
+enum AssetStatus {
+  IN_YARD
+  RESERVED
+  DELIVERED
+  PICKUP_SCHEDULED
+  AT_DUMP
+  MAINTENANCE
+  MISSING
+}
+
+enum TruckStatus {
+  AVAILABLE
+  ON_ROUTE
+  DOWNTIME
+  MAINTENANCE
+}
+
+enum RouteStatus {
+  DRAFT
+  PUBLISHED
+  IN_PROGRESS
+  COMPLETED
+  CANCELED
+}
+
+enum StopStatus {
+  PENDING
+  EN_ROUTE
+  ARRIVED
+  COMPLETE
+  FAILED
+  SKIPPED
+}
+
+enum InvoiceStatus {
+  DRAFT
+  OPEN
+  PAID
+  PARTIALLY_PAID
+  PAST_DUE
+  VOID
+  REFUNDED
+}
+
+enum PaymentStatus {
+  PENDING
+  REQUIRES_ACTION
+  SUCCEEDED
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum PaymentMethodType {
+  CARD
+  ACH
+  CASH
+  CHECK
+  NET_TERMS
+}
+
+enum PhotoKind {
+  BOOKING_SITE
+  PLACEMENT_REFERENCE
+  BEFORE_DELIVERY
+  AFTER_DELIVERY
+  PICKUP
+  EXCEPTION
+  WEIGHT_TICKET
+  DAMAGE
+}
+
+enum NoteVisibility {
+  INTERNAL
+  CUSTOMER
+  CONTRACTOR
+}
+
+enum NotificationChannel {
+  EMAIL
+  SMS
+  PUSH
+}
+
+enum NotificationStatus {
+  QUEUED
+  SENT
+  DELIVERED
+  FAILED
+}
+
+enum PricingRuleType {
+  BASE_PRICE
+  ZONE_SURCHARGE
+  DISTANCE_SURCHARGE
+  INCLUDED_TONNAGE
+  OVERAGE_PER_TON
+  EXTENSION_PER_DAY
+  RUSH_FEE
+  DUMP_FEE_ADJUSTMENT
+  FUEL_SURCHARGE
+  DRY_RUN_FEE
+  RELOCATION_FEE
+  SWAP_FEE
+  CONTRACTOR_OVERRIDE
+  PROMO_CODE
+}
+
+enum PermitStatus {
+  NOT_REQUIRED
+  REQUIRED
+  PENDING
+  SUBMITTED
+  APPROVED
+  EXPIRED
+}
+
+enum AgreementStatus {
+  DRAFT
+  SENT
+  SIGNED
+  EXPIRED
+  REVOKED
+}
+
+enum MaintenanceStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  DEFERRED
+}
+
+enum SupportThreadStatus {
+  OPEN
+  WAITING_ON_CUSTOMER
+  WAITING_ON_TEAM
+  RESOLVED
+}
+
+model Company {
+  id                    String                @id @default(cuid())
+  slug                  String                @unique
+  name                  String
+  legalName             String?
+  supportEmail          String
+  supportPhone          String?
+  website               String?
+  timezone              String                @default("America/New_York")
+  currency              String                @default("USD")
+  createdAt             DateTime              @default(now())
+  updatedAt             DateTime              @updatedAt
+  branches              Branch[]
+  yards                 Yard[]
+  roles                 Role[]
+  users                 User[]
+  customers             Customer[]
+  customerContacts      CustomerContact[]
+  contractorAccounts    ContractorAccount[]
+  jobsites              Jobsite[]
+  serviceAddresses      ServiceAddress[]
+  serviceZones          ServiceZone[]
+  dumpsterSizes         DumpsterSize[]
+  dumpsterAssets        DumpsterAsset[]
+  assetLocationHistory  AssetLocationHistory[]
+  trucks                Truck[]
+  driverProfiles        DriverProfile[]
+  routes                Route[]
+  dispatchAssignments   DispatchAssignment[]
+  quotes                Quote[]
+  orders                Order[]
+  orderLineItems        OrderLineItem[]
+  invoices              Invoice[]
+  payments              Payment[]
+  paymentMethods        PaymentMethod[]
+  weightTickets         WeightTicket[]
+  photos                Photo[]
+  notes                 Note[]
+  notifications         Notification[]
+  pricingRules          PricingRule[]
+  permits               Permit[]
+  agreements            Agreement[]
+  landfills             Landfill[]
+  documents             Document[]
+  maintenanceLogs       MaintenanceLog[]
+  auditLogs             AuditLog[]
+  activityLogs          ActivityLog[]
+  supportThreads        SupportThread[]
+  supportMessages       SupportMessage[]
+  abandonedCarts        AbandonedCart[]
+}
+
+model Branch {
+  id                    String                @id @default(cuid())
+  companyId             String
+  company               Company               @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name                  String
+  code                  String
+  phone                 String?
+  email                 String?
+  addressLine1          String?
+  addressLine2          String?
+  city                  String?
+  region                String?
+  postalCode            String?
+  latitude              Decimal?
+  longitude             Decimal?
+  createdAt             DateTime              @default(now())
+  updatedAt             DateTime              @updatedAt
+  yards                 Yard[]
+  users                 User[]
+  jobsites              Jobsite[]
+  serviceZones          ServiceZone[]
+  trucks                Truck[]
+  routes                Route[]
+  dispatchAssignments   DispatchAssignment[]
+
+  @@unique([companyId, code])
+}
+
+model Yard {
+  id                    String          @id @default(cuid())
+  companyId             String
+  company               Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  branchId              String?
+  branch                Branch?         @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  name                  String
+  code                  String
+  addressLine1          String?
+  city                  String?
+  region                String?
+  postalCode            String?
+  latitude              Decimal?
+  longitude             Decimal?
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+  assets                DumpsterAsset[]
+  routeStarts           Route[]         @relation("RouteStartYard")
+  routeEnds             Route[]         @relation("RouteEndYard")
+
+  @@unique([companyId, code])
+}
+
+model Role {
+  id                    String    @id @default(cuid())
+  companyId             String
+  company               Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  key                   String
+  label                 String
+  description           String?
+  permissionsJson       Json
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  users                 User[]
+
+  @@unique([companyId, key])
+}
+
+model User {
+  id                    String                @id @default(cuid())
+  companyId             String
+  company               Company               @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  branchId              String?
+  branch                Branch?               @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  roleId                String?
+  role                  Role?                 @relation(fields: [roleId], references: [id], onDelete: SetNull)
+  contractorAccountId   String?
+  contractorAccount     ContractorAccount?    @relation(fields: [contractorAccountId], references: [id], onDelete: SetNull)
+  authUserId            String?               @unique
+  email                 String                @unique
+  passwordHash          String?
+  firstName             String
+  lastName              String
+  phone                 String?
+  locale                String                @default("en-US")
+  status                UserStatus            @default(INVITED)
+  lastLoginAt           DateTime?
+  createdAt             DateTime              @default(now())
+  updatedAt             DateTime              @updatedAt
+  driverProfile         DriverProfile?
+  ownedCustomer         Customer?             @relation("CustomerPortalUser")
+  assignedRoutes        Route[]               @relation("RouteDriver")
+  assignedOrders        Order[]               @relation("OrderDriver")
+  dispatchAssignments   DispatchAssignment[]  @relation("AssignmentDispatcher")
+  notes                 Note[]
+  photos                Photo[]
+  notifications         Notification[]        @relation("TriggeredByUser")
+  maintenanceReported   MaintenanceLog[]      @relation("MaintenanceReporter")
+  documentsUploaded     Document[]
+  auditEntries          AuditLog[]
+  activityLogs          ActivityLog[]
+  supportMessages       SupportMessage[]
+}
+
+model ContractorAccount {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name                  String
+  billingEmail          String
+  phone                 String?
+  paymentTermsDays      Int                @default(0)
+  creditLimit           Decimal?           @default(0)
+  customPricingEnabled  Boolean            @default(false)
+  portalEnabled         Boolean            @default(true)
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  users                 User[]
+  customers             Customer[]
+  jobsites              Jobsite[]
+  quotes                Quote[]
+  orders                Order[]
+  invoices              Invoice[]
+  agreements            Agreement[]
+  pricingRules          PricingRule[]
+  supportThreads        SupportThread[]
+
+  @@unique([companyId, billingEmail])
+}
+
+model Customer {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  contractorAccountId   String?
+  contractorAccount     ContractorAccount? @relation(fields: [contractorAccountId], references: [id], onDelete: SetNull)
+  authUserId            String?            @unique
+  portalUserId          String?            @unique
+  portalUser            User?              @relation("CustomerPortalUser", fields: [portalUserId], references: [id], onDelete: SetNull)
+  customerType          CustomerType       @default(HOMEOWNER)
+  firstName             String
+  lastName              String
+  companyName           String?
+  email                 String
+  phone                 String?
+  billingNotes          String?
+  profilePhotoUrl       String?
+  textOptIn             Boolean            @default(true)
+  notificationPreferencesJson Json?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  contacts              CustomerContact[]
+  jobsites              Jobsite[]
+  serviceAddresses      ServiceAddress[]
+  quotes                Quote[]
+  orders                Order[]
+  invoices              Invoice[]
+  payments              Payment[]
+  paymentMethods        PaymentMethod[]
+  notes                 Note[]
+  notifications         Notification[]
+  agreements            Agreement[]
+  documents             Document[]
+  activityLogs          ActivityLog[]
+  supportThreads        SupportThread[]
+
+  @@unique([companyId, email])
+  @@index([companyId, lastName, firstName])
+}
+
+model CustomerContact {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customerId            String
+  customer              Customer           @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  firstName             String
+  lastName              String?
+  title                 String?
+  email                 String?
+  phone                 String?
+  isPrimary             Boolean            @default(false)
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  @@index([companyId, customerId])
+}
+
+model ServiceAddress {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customerId            String?
+  customer              Customer?          @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  nickname              String?
+  addressLine1          String
+  addressLine2          String?
+  city                  String
+  region                String
+  postalCode            String
+  latitude              Decimal?
+  longitude             Decimal?
+  placementInstructions String?
+  gateCode              String?
+  lowWires              Boolean            @default(false)
+  blockedAccess         Boolean            @default(false)
+  softGround            Boolean            @default(false)
+  permitNeeded          Boolean            @default(false)
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  @@index([companyId, customerId])
+  @@index([companyId, postalCode])
+}
+
+model Jobsite {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  branchId              String?
+  branch                Branch?            @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  customerId            String?
+  customer              Customer?          @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  contractorAccountId   String?
+  contractorAccount     ContractorAccount? @relation(fields: [contractorAccountId], references: [id], onDelete: SetNull)
+  serviceZoneId         String?
+  serviceZone           ServiceZone?       @relation(fields: [serviceZoneId], references: [id], onDelete: SetNull)
+  nickname              String?
+  addressLine1          String
+  addressLine2          String?
+  city                  String
+  region                String
+  postalCode            String
+  latitude              Decimal?
+  longitude             Decimal?
+  placementLatitude     Decimal?
+  placementLongitude    Decimal?
+  placementInstructions String?
+  gateCode              String?
+  lowWires              Boolean            @default(false)
+  blockedAccess         Boolean            @default(false)
+  softGround            Boolean            @default(false)
+  permitNeeded          Boolean            @default(false)
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  quotes                Quote[]
+  orders                Order[]
+  assets                DumpsterAsset[]
+  photos                Photo[]
+  permits               Permit[]
+
+  @@index([companyId, postalCode])
+}
+
+model ServiceZone {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  branchId              String?
+  branch                Branch?            @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  name                  String
+  code                  String
+  postalCodes           String[]
+  polygonGeoJson        Json?
+  baseTripFee           Decimal            @default(0)
+  distanceRatePerMile   Decimal            @default(0)
+  fuelSurcharge         Decimal            @default(0)
+  sameDayPremium        Decimal            @default(0)
+  nextDayPremium        Decimal            @default(0)
+  permitGuidance        String?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  jobsites              Jobsite[]
+  quotes                Quote[]
+  orders                Order[]
+  pricingRules          PricingRule[]
+
+  @@unique([companyId, code])
+}
+
+model DumpsterSize {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  code                  String
+  label                 String
+  cubicYards            Int
+  dimensions            String?
+  includedDays          Int                @default(7)
+  includedTonnage       Decimal            @default(0)
+  basePrice             Decimal            @default(0)
+  extensionFeePerDay    Decimal            @default(0)
+  overageFeePerTon      Decimal            @default(0)
+  active                Boolean            @default(true)
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  assets                DumpsterAsset[]
+  quotes                Quote[]
+  orders                Order[]
+  pricingRules          PricingRule[]
+  abandonedCarts        AbandonedCart[]
+
+  @@unique([companyId, code])
+}
+
+model DumpsterAsset {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  yardId                String?
+  yard                  Yard?              @relation(fields: [yardId], references: [id], onDelete: SetNull)
+  jobsiteId             String?
+  jobsite               Jobsite?           @relation(fields: [jobsiteId], references: [id], onDelete: SetNull)
+  dumpsterSizeId        String
+  dumpsterSize          DumpsterSize       @relation(fields: [dumpsterSizeId], references: [id], onDelete: Restrict)
+  assetTag              String
+  serialNumber          String?
+  qrCodeValue           String?
+  status                AssetStatus        @default(IN_YARD)
+  currentLatitude       Decimal?
+  currentLongitude      Decimal?
+  lastScannedAt         DateTime?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  orders                Order[]
+  routeStops            RouteStop[]
+  weightTickets         WeightTicket[]
+  photos                Photo[]
+  maintenanceLogs       MaintenanceLog[]
+  locationHistory       AssetLocationHistory[]
+
+  @@unique([companyId, assetTag])
+}
+
+model AssetLocationHistory {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  assetId               String
+  asset                 DumpsterAsset      @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  orderId               String?
+  order                 Order?             @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  routeStopId           String?
+  routeStop             RouteStop?         @relation(fields: [routeStopId], references: [id], onDelete: SetNull)
+  status                AssetStatus
+  latitude              Decimal?
+  longitude             Decimal?
+  placeLabel            String?
+  occurredAt            DateTime           @default(now())
+}
+
+model Truck {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  branchId              String?
+  branch                Branch?            @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  unitNumber            String
+  label                 String?
+  capacityDescription   String?
+  hoistType             String?
+  status                TruckStatus        @default(AVAILABLE)
+  downtimeStartsAt      DateTime?
+  downtimeEndsAt        DateTime?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  routes                Route[]
+  assignments           DispatchAssignment[]
+  orders                Order[]            @relation("OrderTruck")
+  maintenanceLogs       MaintenanceLog[]
+
+  @@unique([companyId, unitNumber])
+}
+
+model DriverProfile {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  userId                String             @unique
+  user                  User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  licenseNumber         String?
+  hiredAt               DateTime?
+  emergencyContact      String?
+  notes                 String?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+}
+
+model Quote {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customerId            String?
+  customer              Customer?          @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  contractorAccountId   String?
+  contractorAccount     ContractorAccount? @relation(fields: [contractorAccountId], references: [id], onDelete: SetNull)
+  jobsiteId             String?
+  jobsite               Jobsite?           @relation(fields: [jobsiteId], references: [id], onDelete: SetNull)
+  serviceZoneId         String?
+  serviceZone           ServiceZone?       @relation(fields: [serviceZoneId], references: [id], onDelete: SetNull)
+  dumpsterSizeId        String?
+  dumpsterSize          DumpsterSize?      @relation(fields: [dumpsterSizeId], references: [id], onDelete: SetNull)
+  serviceType           ServiceType
+  quoteNumber           String
+  pricingSnapshot       Json
+  subtotalAmount        Decimal            @default(0)
+  totalAmount           Decimal            @default(0)
+  expiresAt             DateTime?
+  convertedToOrderId    String?            @unique
+  convertedToOrder      Order?             @relation("QuoteToOrder", fields: [convertedToOrderId], references: [id], onDelete: SetNull)
+  order                 Order?             @relation("OrderFromQuote")
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  @@unique([companyId, quoteNumber])
+}
+
+model Order {
+  id                    String                @id @default(cuid())
+  companyId             String
+  company               Company               @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customerId            String
+  customer              Customer              @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  contractorAccountId   String?
+  contractorAccount     ContractorAccount?    @relation(fields: [contractorAccountId], references: [id], onDelete: SetNull)
+  jobsiteId             String
+  jobsite               Jobsite               @relation(fields: [jobsiteId], references: [id], onDelete: Restrict)
+  serviceZoneId         String?
+  serviceZone           ServiceZone?          @relation(fields: [serviceZoneId], references: [id], onDelete: SetNull)
+  dumpsterSizeId        String
+  dumpsterSize          DumpsterSize          @relation(fields: [dumpsterSizeId], references: [id], onDelete: Restrict)
+  assetId               String?
+  asset                 DumpsterAsset?        @relation(fields: [assetId], references: [id], onDelete: SetNull)
+  assignedDriverId      String?
+  assignedDriver        User?                 @relation("OrderDriver", fields: [assignedDriverId], references: [id], onDelete: SetNull)
+  assignedTruckId       String?
+  assignedTruck         Truck?                @relation("OrderTruck", fields: [assignedTruckId], references: [id], onDelete: SetNull)
+  landfillId            String?
+  landfill              Landfill?             @relation(fields: [landfillId], references: [id], onDelete: SetNull)
+  quoteId               String?               @unique
+  quote                 Quote?                @relation("OrderFromQuote", fields: [quoteId], references: [id], onDelete: SetNull)
+  convertedFromQuote    Quote?                @relation("QuoteToOrder")
+  serviceType           ServiceType
+  status                OrderStatus           @default(DRAFT)
+  orderNumber           String
+  requestedAt           DateTime              @default(now())
+  scheduledStartAt      DateTime?
+  scheduledEndAt        DateTime?
+  etaStartAt            DateTime?
+  etaEndAt              DateTime?
+  deliveredAt           DateTime?
+  completedAt           DateTime?
+  rentalDays            Int                   @default(7)
+  includedTonnage       Decimal               @default(0)
+  estimatedTonnage      Decimal?
+  actualTonnage         Decimal?
+  overageTonnage        Decimal?
+  subtotalAmount        Decimal               @default(0)
+  surchargeAmount       Decimal               @default(0)
+  taxAmount             Decimal               @default(0)
+  totalAmount           Decimal               @default(0)
+  pricingSnapshot       Json
+  prohibitedChecklist   Json?
+  placementConfirmed    Boolean               @default(false)
+  siteReadyChecklist    Json?
+  internalNotes         String?
+  createdAt             DateTime              @default(now())
+  updatedAt             DateTime              @updatedAt
+  routeStops            RouteStop[]
+  assignments           DispatchAssignment[]
+  lineItems             OrderLineItem[]
+  invoice               Invoice?
+  payments              Payment[]
+  weightTickets         WeightTicket[]
+  photos                Photo[]
+  notes                 Note[]
+  notifications         Notification[]
+  permits               Permit[]
+  documents             Document[]
+  activityLogs          ActivityLog[]
+  supportThreads        SupportThread[]
+  locationHistory       AssetLocationHistory[]
+  recoveredFromCart     AbandonedCart?        @relation("RecoveredCartOrder")
+
+  @@unique([companyId, orderNumber])
+  @@index([companyId, status, scheduledStartAt])
+  @@index([companyId, assignedDriverId, assignedTruckId])
+}
+
+model Route {
+  id                    String                @id @default(cuid())
+  companyId             String
+  company               Company               @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  branchId              String?
+  branch                Branch?               @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  driverId              String?
+  driver                User?                 @relation("RouteDriver", fields: [driverId], references: [id], onDelete: SetNull)
+  truckId               String?
+  truck                 Truck?                @relation(fields: [truckId], references: [id], onDelete: SetNull)
+  startYardId           String?
+  startYard             Yard?                 @relation("RouteStartYard", fields: [startYardId], references: [id], onDelete: SetNull)
+  endYardId             String?
+  endYard               Yard?                 @relation("RouteEndYard", fields: [endYardId], references: [id], onDelete: SetNull)
+  routeDate             DateTime
+  status                RouteStatus           @default(DRAFT)
+  plannedDistanceMiles  Decimal               @default(0)
+  actualDistanceMiles   Decimal?
+  publishedAt           DateTime?
+  startedAt             DateTime?
+  completedAt           DateTime?
+  createdAt             DateTime              @default(now())
+  updatedAt             DateTime              @updatedAt
+  stops                 RouteStop[]
+  assignments           DispatchAssignment[]
+}
+
+model RouteStop {
+  id                    String                @id @default(cuid())
+  routeId               String
+  route                 Route                 @relation(fields: [routeId], references: [id], onDelete: Cascade)
+  orderId               String?
+  order                 Order?                @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  assetId               String?
+  asset                 DumpsterAsset?        @relation(fields: [assetId], references: [id], onDelete: SetNull)
+  sequence              Int
+  stopStatus            StopStatus            @default(PENDING)
+  plannedArrivalAt      DateTime?
+  etaAt                 DateTime?
+  arrivedAt             DateTime?
+  completedAt           DateTime?
+  latitude              Decimal?
+  longitude             Decimal?
+  customerVisibleEta    Boolean               @default(true)
+  notes                 String?
+  createdAt             DateTime              @default(now())
+  updatedAt             DateTime              @updatedAt
+  assignment            DispatchAssignment?
+  locationHistory       AssetLocationHistory[]
+  weightTickets         WeightTicket[]
+  photos                Photo[]
+
+  @@unique([routeId, sequence])
+}
+
+model DispatchAssignment {
+  id                    String          @id @default(cuid())
+  companyId             String
+  company               Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  branchId              String?
+  branch                Branch?         @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  orderId               String
+  order                 Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  routeId               String?
+  route                 Route?          @relation(fields: [routeId], references: [id], onDelete: SetNull)
+  routeStopId           String?         @unique
+  routeStop             RouteStop?      @relation(fields: [routeStopId], references: [id], onDelete: SetNull)
+  truckId               String?
+  truck                 Truck?          @relation(fields: [truckId], references: [id], onDelete: SetNull)
+  dispatcherId          String?
+  dispatcher            User?           @relation("AssignmentDispatcher", fields: [dispatcherId], references: [id], onDelete: SetNull)
+  assignedAt            DateTime        @default(now())
+  reassignReason        String?
+
+  @@index([companyId, assignedAt])
+}
+
+model Invoice {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customerId            String
+  customer              Customer           @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  contractorAccountId   String?
+  contractorAccount     ContractorAccount? @relation(fields: [contractorAccountId], references: [id], onDelete: SetNull)
+  orderId               String?            @unique
+  order                 Order?             @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  invoiceNumber         String
+  status                InvoiceStatus      @default(DRAFT)
+  subtotalAmount        Decimal            @default(0)
+  surchargeAmount       Decimal            @default(0)
+  taxAmount             Decimal            @default(0)
+  totalAmount           Decimal            @default(0)
+  balanceDueAmount      Decimal            @default(0)
+  issuedAt              DateTime?
+  dueAt                 DateTime?
+  paidAt                DateTime?
+  lineItemsJson         Json?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  lineItems             OrderLineItem[]
+  payments              Payment[]
+  notes                 Note[]
+  notifications         Notification[]
+  documents             Document[]
+  activityLogs          ActivityLog[]
+
+  @@unique([companyId, invoiceNumber])
+  @@index([companyId, status, dueAt])
+}
+
+model OrderLineItem {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  orderId               String
+  order                 Order              @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  invoiceId             String?
+  invoice               Invoice?           @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  label                 String
+  quantity              Decimal            @default(1)
+  unitAmount            Decimal            @default(0)
+  totalAmount           Decimal            @default(0)
+  lineType              String?
+  sortOrder             Int                @default(0)
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  @@index([companyId, orderId])
+  @@index([companyId, invoiceId])
+}
+
+model Payment {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customerId            String?
+  customer              Customer?          @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  invoiceId             String?
+  invoice               Invoice?           @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  orderId               String?
+  order                 Order?             @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  paymentMethodId       String?
+  paymentMethod         PaymentMethod?     @relation(fields: [paymentMethodId], references: [id], onDelete: SetNull)
+  provider              String             @default("stripe")
+  providerReference     String?
+  methodType            PaymentMethodType
+  status                PaymentStatus      @default(PENDING)
+  amount                Decimal            @default(0)
+  feeAmount             Decimal            @default(0)
+  capturedAt            DateTime?
+  refundedAt            DateTime?
+  metadataJson          Json?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+}
+
+model PaymentMethod {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customerId            String
+  customer              Customer           @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  methodType            PaymentMethodType
+  provider              String             @default("stripe")
+  providerReference     String?
+  brand                 String?
+  last4                 String?
+  expMonth              Int?
+  expYear               Int?
+  bankName              String?
+  isDefault             Boolean            @default(false)
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  payments              Payment[]
+}
+
+model WeightTicket {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  orderId               String
+  order                 Order              @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  assetId               String?
+  asset                 DumpsterAsset?     @relation(fields: [assetId], references: [id], onDelete: SetNull)
+  routeStopId           String?
+  routeStop             RouteStop?         @relation(fields: [routeStopId], references: [id], onDelete: SetNull)
+  landfillId            String?
+  landfill              Landfill?          @relation(fields: [landfillId], references: [id], onDelete: SetNull)
+  ticketNumber          String?
+  dumpFacility          String?
+  grossTons             Decimal?
+  tareTons              Decimal?
+  netTons               Decimal?
+  dumpFeeAmount         Decimal?
+  fileUrl               String?
+  uploadedAt            DateTime           @default(now())
+  photos                Photo[]
+}
+
+model Photo {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  orderId               String?
+  order                 Order?             @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  jobsiteId             String?
+  jobsite               Jobsite?           @relation(fields: [jobsiteId], references: [id], onDelete: SetNull)
+  assetId               String?
+  asset                 DumpsterAsset?     @relation(fields: [assetId], references: [id], onDelete: SetNull)
+  routeStopId           String?
+  routeStop             RouteStop?         @relation(fields: [routeStopId], references: [id], onDelete: SetNull)
+  weightTicketId        String?
+  weightTicket          WeightTicket?      @relation(fields: [weightTicketId], references: [id], onDelete: SetNull)
+  createdById           String?
+  createdBy             User?              @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  kind                  PhotoKind
+  url                   String
+  caption               String?
+  latitude              Decimal?
+  longitude             Decimal?
+  capturedAt            DateTime           @default(now())
+}
+
+model Note {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdById           String?
+  createdBy             User?              @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  customerId            String?
+  customer              Customer?          @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  orderId               String?
+  order                 Order?             @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  invoiceId             String?
+  invoice               Invoice?           @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  visibility            NoteVisibility     @default(INTERNAL)
+  body                  String
+  createdAt             DateTime           @default(now())
+}
+
+model Landfill {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name                  String
+  code                  String?
+  addressLine1          String?
+  city                  String?
+  region                String?
+  postalCode            String?
+  active                Boolean            @default(true)
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  orders                Order[]
+  weightTickets         WeightTicket[]
+
+  @@index([companyId, name])
+}
+
+model Notification {
+  id                    String               @id @default(cuid())
+  companyId             String
+  company               Company              @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customerId            String?
+  customer              Customer?            @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  orderId               String?
+  order                 Order?               @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  invoiceId             String?
+  invoice               Invoice?             @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  triggeredByUserId     String?
+  triggeredByUser       User?                @relation("TriggeredByUser", fields: [triggeredByUserId], references: [id], onDelete: SetNull)
+  channel               NotificationChannel
+  templateKey           String?
+  recipient             String
+  status                NotificationStatus   @default(QUEUED)
+  subject               String?
+  bodyPreview           String?
+  providerReference     String?
+  sentAt                DateTime?
+  createdAt             DateTime             @default(now())
+}
+
+model PricingRule {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  serviceZoneId         String?
+  serviceZone           ServiceZone?       @relation(fields: [serviceZoneId], references: [id], onDelete: SetNull)
+  dumpsterSizeId        String?
+  dumpsterSize          DumpsterSize?      @relation(fields: [dumpsterSizeId], references: [id], onDelete: SetNull)
+  contractorAccountId   String?
+  contractorAccount     ContractorAccount? @relation(fields: [contractorAccountId], references: [id], onDelete: SetNull)
+  serviceType           ServiceType?
+  ruleType              PricingRuleType
+  name                  String
+  active                Boolean            @default(true)
+  priority              Int                @default(100)
+  configJson            Json
+  startsAt              DateTime?
+  endsAt                DateTime?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+}
+
+model Permit {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  jobsiteId             String
+  jobsite               Jobsite            @relation(fields: [jobsiteId], references: [id], onDelete: Cascade)
+  orderId               String?
+  order                 Order?             @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  municipality          String
+  permitNumber          String?
+  guidanceText          String?
+  status                PermitStatus       @default(REQUIRED)
+  requiredByAt          DateTime?
+  submittedAt           DateTime?
+  approvedAt            DateTime?
+  expiresAt             DateTime?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+}
+
+model Agreement {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customerId            String?
+  customer              Customer?          @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  contractorAccountId   String?
+  contractorAccount     ContractorAccount? @relation(fields: [contractorAccountId], references: [id], onDelete: SetNull)
+  title                 String
+  agreementType         String
+  status                AgreementStatus    @default(DRAFT)
+  version               String?
+  fileUrl               String?
+  sentAt                DateTime?
+  signedAt              DateTime?
+  expiresAt             DateTime?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+}
+
+model MaintenanceLog {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  assetId               String?
+  asset                 DumpsterAsset?     @relation(fields: [assetId], references: [id], onDelete: SetNull)
+  truckId               String?
+  truck                 Truck?             @relation(fields: [truckId], references: [id], onDelete: SetNull)
+  reportedById          String?
+  reportedBy            User?              @relation("MaintenanceReporter", fields: [reportedById], references: [id], onDelete: SetNull)
+  title                 String
+  description           String?
+  severity              String?
+  status                MaintenanceStatus  @default(OPEN)
+  openedAt              DateTime           @default(now())
+  resolvedAt            DateTime?
+}
+
+model Document {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customerId            String?
+  customer              Customer?          @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  orderId               String?
+  order                 Order?             @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  invoiceId             String?
+  invoice               Invoice?           @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  uploadedById          String?
+  uploadedBy            User?              @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  title                 String
+  fileName              String
+  fileUrl               String
+  mimeType              String?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  @@index([companyId, customerId])
+  @@index([companyId, orderId])
+}
+
+model AuditLog {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  actorUserId           String?
+  actorUser             User?              @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+  actorEmail            String?
+  entityType            String
+  entityId              String
+  action                String
+  summary               String?
+  beforeJson            Json?
+  afterJson             Json?
+  ipAddress             String?
+  createdAt             DateTime           @default(now())
+
+  @@index([companyId, entityType, createdAt])
+}
+
+model ActivityLog {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  actorUserId           String?
+  actorUser             User?              @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+  customerId            String?
+  customer              Customer?          @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  orderId               String?
+  order                 Order?             @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  invoiceId             String?
+  invoice               Invoice?           @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  action                String
+  summary               String?
+  metadataJson          Json?
+  createdAt             DateTime           @default(now())
+
+  @@index([companyId, createdAt])
+}
+
+model SupportThread {
+  id                    String               @id @default(cuid())
+  companyId             String
+  company               Company              @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customerId            String?
+  customer              Customer?            @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  contractorAccountId   String?
+  contractorAccount     ContractorAccount?   @relation(fields: [contractorAccountId], references: [id], onDelete: SetNull)
+  orderId               String?
+  order                 Order?               @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  subject               String?
+  status                SupportThreadStatus  @default(OPEN)
+  createdAt             DateTime             @default(now())
+  updatedAt             DateTime             @updatedAt
+  messages              SupportMessage[]
+}
+
+model SupportMessage {
+  id                    String         @id @default(cuid())
+  companyId             String
+  company               Company        @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  threadId              String
+  thread                SupportThread  @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  senderUserId          String?
+  senderUser            User?          @relation(fields: [senderUserId], references: [id], onDelete: SetNull)
+  body                  String
+  createdAt             DateTime       @default(now())
+}
+
+model AbandonedCart {
+  id                    String             @id @default(cuid())
+  companyId             String
+  company               Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  email                 String?
+  phone                 String?
+  jobsiteAddress        String?
+  dumpsterSizeId        String?
+  dumpsterSize          DumpsterSize?      @relation(fields: [dumpsterSizeId], references: [id], onDelete: SetNull)
+  quoteSnapshot         Json?
+  lastTouchedAt         DateTime           @default(now())
+  recoveredOrderId      String?            @unique
+  recoveredOrder        Order?             @relation("RecoveredCartOrder", fields: [recoveredOrderId], references: [id], onDelete: SetNull)
+}

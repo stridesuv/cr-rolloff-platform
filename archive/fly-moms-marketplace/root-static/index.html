@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Micro Mgmt | Creator Booking and Project Management</title>
+    <meta
+      name="description"
+      content="Micro Mgmt is a social-first client experience for booking editors, videographers, and photographers while managing projects end to end."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <div class="mesh"></div>
+
+    <div class="auth-shell" id="auth-shell">
+      <div class="auth-panel">
+        <div class="auth-brand">
+          <p class="eyebrow">Micro Mgmt</p>
+          <h1>Book your content team like a social app. Manage delivery like a studio.</h1>
+          <p class="lede">
+            A warm, members-club style workspace for creators and brands to discover talent,
+            launch projects, and stay inside the thread from brief to final export.
+          </p>
+          <div class="auth-preview">
+            <article>
+              <span>Discover</span>
+              <strong>Editors, shooters, photographers</strong>
+            </article>
+            <article>
+              <span>Manage</span>
+              <strong>Projects, revisions, approvals</strong>
+            </article>
+            <article>
+              <span>Feel</span>
+              <strong>Instagram-simple, Soho House warm</strong>
+            </article>
+          </div>
+        </div>
+
+        <div class="auth-card panel">
+          <div class="auth-tabs">
+            <button class="tab-button is-active" id="show-signup" type="button">Sign up</button>
+            <button class="tab-button" id="show-login" type="button">Log in</button>
+          </div>
+
+          <form id="signup-form" class="stack-form">
+            <label>
+              Name
+              <input id="signup-name" type="text" placeholder="@yourname or full name" required />
+            </label>
+            <label>
+              Email
+              <input id="signup-email" type="email" placeholder="you@brand.com" required />
+            </label>
+            <label>
+              Brand or company
+              <input id="signup-company" type="text" placeholder="Micro Mgmt client workspace" required />
+            </label>
+            <label>
+              I need help with
+              <select id="signup-service">
+                <option>Editing</option>
+                <option>Videography</option>
+                <option>Photography</option>
+                <option>Full content team</option>
+              </select>
+            </label>
+            <button class="primary-button" type="submit">Create account</button>
+          </form>
+
+          <form id="login-form" class="stack-form auth-hidden">
+            <label>
+              Email
+              <input id="login-email" type="email" placeholder="you@brand.com" />
+            </label>
+            <label>
+              Password
+              <input id="login-password" type="password" placeholder="Enter your password" />
+            </label>
+            <button class="secondary-button" type="submit">Open my workspace</button>
+          </form>
+
+          <div class="status-card muted" id="auth-status">
+            Sign up to enter the client experience. Your onboarding stays in this browser for the demo.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shell app-shell" id="app-shell">
+      <div class="app-layout">
+        <aside class="sidebar panel">
+          <div class="sidebar-brand">
+            <p class="eyebrow">Private Workspace</p>
+            <h2 class="workspace-title" id="workspace-title">Micro Mgmt</h2>
+          </div>
+
+          <nav class="sidebar-nav">
+            <button class="sidebar-link nav-link is-active" data-screen="dashboard" type="button">Dashboard</button>
+            <button class="sidebar-link nav-link" data-screen="bookings" type="button">Bookings</button>
+            <button class="sidebar-link nav-link" data-screen="projects" type="button">Projects</button>
+            <button class="sidebar-link nav-link" data-screen="teams" type="button">Teams</button>
+            <button class="sidebar-link nav-link" data-screen="calendar" type="button">Calendar</button>
+            <button class="sidebar-link nav-link" data-screen="assets" type="button">Assets</button>
+            <button class="sidebar-link nav-link" data-screen="chats" type="button">Chats</button>
+            <button class="sidebar-link nav-link" data-screen="messages" type="button">Messages</button>
+          </nav>
+
+          <div class="sidebar-controls">
+            <label>
+              Workspace
+              <select id="organization-select"></select>
+            </label>
+            <label>
+              Viewing as
+              <select id="viewer-select"></select>
+            </label>
+            <button class="ghost-button" id="theme-toggle" type="button">Switch to light mode</button>
+            <button class="ghost-button" id="logout-button" type="button">Log out</button>
+          </div>
+        </aside>
+
+        <div class="main-column">
+          <section class="panel mobile-club-shell">
+            <div class="mobile-club-bar">
+              <div class="mobile-club-user">
+                <img class="profile-photo mobile-club-avatar" id="mobile-club-avatar" alt="" />
+                <div>
+                  <p class="eyebrow">Member</p>
+                  <strong id="mobile-club-name">Micro Mgmt</strong>
+                </div>
+              </div>
+              <div class="mobile-club-actions">
+                <button class="icon-button" type="button">⌕</button>
+                <button class="icon-button" type="button">✉</button>
+                <button class="icon-button" type="button">◌</button>
+              </div>
+            </div>
+
+            <div class="club-segmented-nav">
+              <button class="segment-link nav-link is-active" data-screen="dashboard" type="button">Noticeboard</button>
+              <button class="segment-link nav-link" data-screen="bookings" type="button">Meet</button>
+              <button class="segment-link nav-link" data-screen="teams" type="button">Groups</button>
+            </div>
+          </section>
+
+          <header class="hero panel app-screen" id="dashboard-section" data-screen="dashboard">
+            <div class="hero-copy">
+              <p class="eyebrow" id="hero-label">Micro Mgmt</p>
+              <h1>Private club energy for booking your content circle.</h1>
+              <p class="lede">
+                Browse creators, save your team, and move from discovery to delivery inside one calm,
+                members-style workspace.
+              </p>
+              <div class="hero-actions">
+                <a class="primary-button" href="#talent-marketplace">Explore talent</a>
+                <a class="secondary-button" href="#project-form">Start a project</a>
+                <button class="ghost-button" id="refresh-data">Refresh live board</button>
+              </div>
+            </div>
+
+            <div class="hero-metrics" id="hero-metrics"></div>
+          </header>
+
+          <section class="panel flow-nav-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Social Flow</p>
+                <h2>Move through the workspace like a content app</h2>
+              </div>
+            </div>
+            <div class="flow-nav" id="flow-nav">
+              <button class="flow-pill nav-link is-active" data-screen="dashboard" type="button">
+                <span>Home</span>
+                <strong>Overview</strong>
+              </button>
+              <button class="flow-pill nav-link" data-screen="bookings" type="button">
+                <span>Bookings</span>
+                <strong>Who's locked in</strong>
+              </button>
+              <button class="flow-pill nav-link" data-screen="projects" type="button">
+                <span>Projects</span>
+                <strong>Brief to delivery</strong>
+              </button>
+              <button class="flow-pill nav-link" data-screen="teams" type="button">
+                <span>Teams</span>
+                <strong>Discover creators</strong>
+              </button>
+              <button class="flow-pill nav-link" data-screen="calendar" type="button">
+                <span>Calendar</span>
+                <strong>Dates and availability</strong>
+              </button>
+              <button class="flow-pill nav-link" data-screen="assets" type="button">
+                <span>Assets</span>
+                <strong>Files and handoff</strong>
+              </button>
+              <button class="flow-pill nav-link" data-screen="chats" type="button">
+                <span>Chats</span>
+                <strong>Private inbox</strong>
+              </button>
+              <button class="flow-pill nav-link" data-screen="messages" type="button">
+                <span>Messages</span>
+                <strong>Team forum</strong>
+              </button>
+            </div>
+          </section>
+
+          <main class="workspace social-workspace">
+          <section class="panel section-card onboarding-card app-screen" id="onboarding-card" data-screen="dashboard">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Onboarding</p>
+                <h2>Set up your first campaign in minutes</h2>
+              </div>
+            </div>
+            <div class="story-strip" id="onboarding-steps"></div>
+          </section>
+
+          <section class="panel section-card app-screen" data-screen="dashboard">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Latest Activity</p>
+                <h2>Inside your circle</h2>
+              </div>
+            </div>
+            <div class="club-card-strip" id="club-activity-strip"></div>
+          </section>
+
+          <section class="panel section-card app-screen" data-screen="dashboard">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">My Groups</p>
+                <h2>Current circles and campaigns</h2>
+              </div>
+              <button class="ghost-button" type="button">Discover</button>
+            </div>
+            <div class="club-list" id="club-group-list"></div>
+          </section>
+
+          <section class="panel section-card app-screen" id="talent-marketplace" data-screen="teams">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Talent Marketplace</p>
+                <h2>Book editors, videographers, and photographers</h2>
+              </div>
+            </div>
+            <div class="marketplace-toolbar">
+              <label>
+                Category
+                <select id="talent-filter">
+                  <option value="All">All talent</option>
+                  <option value="Editor">Editors</option>
+                  <option value="Videographer">Videographers</option>
+                  <option value="Photographer">Photographers</option>
+                </select>
+              </label>
+              <div class="marketplace-note" id="marketplace-note">
+                Pick a project to attach recommended talent directly into your workflow.
+              </div>
+            </div>
+            <div class="talent-grid" id="talent-grid"></div>
+          </section>
+
+          <section class="panel section-card app-screen" data-screen="teams">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">New & Noteworthy</p>
+                <h2>Featured creators and houses</h2>
+              </div>
+            </div>
+            <div class="club-feature-grid" id="club-feature-grid"></div>
+          </section>
+
+          <section class="panel section-card app-screen" id="bookings-section" data-screen="bookings">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Bookings</p>
+                <h2>Talent and production bookings</h2>
+              </div>
+            </div>
+            <div class="booking-overview" id="booking-overview"></div>
+          </section>
+
+          <section class="panel section-card app-screen" data-screen="bookings">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">My Team</p>
+                <h2>Your selected circle</h2>
+              </div>
+              <button class="ghost-button nav-link" data-screen="messages" type="button">Open forum</button>
+            </div>
+            <div class="my-team-grid" id="my-team-grid"></div>
+          </section>
+
+          <div class="split-grid app-screen" id="projects-section" data-screen="projects">
+            <section class="panel section-card" id="project-form">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">New Intake</p>
+                  <h2>Create a project</h2>
+                </div>
+              </div>
+
+              <form id="new-project-form" class="stack-form">
+                <div class="field-grid">
+                  <label>
+                    Client
+                    <select id="client-id"></select>
+                  </label>
+                  <label>
+                    Campaign name
+                    <input id="project-title" type="text" placeholder="Spring launch, product drop, event recap" required />
+                  </label>
+                </div>
+
+                <div class="field-grid">
+                  <label>
+                    Platform
+                    <select id="project-platform">
+                      <option>TikTok</option>
+                      <option>Instagram Reels</option>
+                      <option>YouTube Shorts</option>
+                      <option>LinkedIn</option>
+                      <option>Multi-platform</option>
+                    </select>
+                  </label>
+                  <label>
+                    Due date
+                    <input id="project-due-date" type="date" required />
+                  </label>
+                </div>
+
+                <div class="field-grid">
+                  <label>
+                    Priority
+                    <select id="project-priority">
+                      <option>High</option>
+                      <option selected>Medium</option>
+                      <option>Low</option>
+                    </select>
+                  </label>
+                  <label>
+                    Deliverables
+                    <input id="project-deliverables" type="text" placeholder="4 edits, 1 shoot day, 20 selects" />
+                  </label>
+                </div>
+
+                <label>
+                  Who do you need?
+                  <select id="project-service-needs" multiple size="4">
+                    <option value="Editor">Editor</option>
+                    <option value="Videographer">Videographer</option>
+                    <option value="Photographer">Photographer</option>
+                    <option value="Designer">Designer</option>
+                  </select>
+                </label>
+
+                <label>
+                  Creative brief
+                  <textarea id="project-brief" rows="4" placeholder="Goals, references, content style, timing, revision expectations"></textarea>
+                </label>
+
+                <button class="primary-button" type="submit">Create project</button>
+                <div class="status-card muted" id="project-form-status">
+                  New projects are stored in the backend and show up in your client workspace feed.
+                </div>
+              </form>
+            </section>
+
+            <section class="panel section-card">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Project Command</p>
+                  <h2>Selected project</h2>
+                </div>
+              </div>
+
+              <div id="project-detail" class="project-detail empty-state">
+                Choose a campaign from the board to assign your team, book talent, and manage the conversation.
+              </div>
+            </section>
+          </div>
+
+          <div class="panel section-card app-screen" data-screen="projects">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Project Feed</p>
+                <h2>Active campaign board</h2>
+              </div>
+              <span class="badge" id="sync-status">Connecting</span>
+            </div>
+            <div class="pipeline" id="pipeline-board"></div>
+          </div>
+
+          <section class="panel section-card app-screen" id="teams-section" data-screen="teams">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Inside Your Circle</p>
+                <h2 id="roster-heading">Roster</h2>
+              </div>
+            </div>
+            <div id="team-roster" class="roster-list"></div>
+          </section>
+
+          <section class="panel section-card app-screen" data-screen="teams">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Recommended Match</p>
+                <h2>Top editors</h2>
+              </div>
+            </div>
+            <div id="editor-recommendations" class="recommendation-list empty-state">
+              Pick a campaign to score the best available editors for that workload.
+            </div>
+          </section>
+
+          <section class="panel section-card app-screen" id="calendar-section" data-screen="calendar">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Calendar</p>
+                <h2>Bookings, projects, and availability</h2>
+              </div>
+            </div>
+            <div class="calendar-workflow">
+              <section class="calendar-panel">
+                <div class="calendar-month-head">
+                  <h3>Schedule calendar</h3>
+                  <span class="calendar-month-label" id="calendar-month-label">This month</span>
+                </div>
+                <div class="calendar-list" id="calendar-list"></div>
+                <div class="calendar-day-detail" id="calendar-day-detail">
+                  Select a date to view the shoot, edit, review, or due overview.
+                </div>
+              </section>
+              <section class="calendar-panel">
+                <h3>Booking workflow</h3>
+                <form class="stack-form" id="booking-workflow-form">
+                  <label>
+                    Project
+                    <select id="calendar-project-select"></select>
+                  </label>
+                  <div class="field-grid">
+                    <label>
+                      Shoot date
+                      <input id="schedule-shoot-date" type="date" />
+                    </label>
+                    <label>
+                      Edit date
+                      <input id="schedule-edit-date" type="date" />
+                    </label>
+                  </div>
+                  <label>
+                    Review date
+                    <input id="schedule-review-date" type="date" />
+                  </label>
+                  <button class="secondary-button" type="submit">Save booking workflow</button>
+                </form>
+              </section>
+              <section class="calendar-panel">
+                <h3>Availability manager</h3>
+                <form class="stack-form" id="availability-form">
+                  <label>
+                    Talent
+                    <select id="availability-talent-select"></select>
+                  </label>
+                  <label>
+                    Next opening
+                    <input id="availability-next-date" type="date" />
+                  </label>
+                  <label>
+                    Open days
+                    <select id="availability-days" multiple size="5">
+                      <option value="Mon">Mon</option>
+                      <option value="Tue">Tue</option>
+                      <option value="Wed">Wed</option>
+                      <option value="Thu">Thu</option>
+                      <option value="Fri">Fri</option>
+                      <option value="Sat">Sat</option>
+                      <option value="Sun">Sun</option>
+                    </select>
+                  </label>
+                  <button class="secondary-button" type="submit">Update availability</button>
+                </form>
+              </section>
+            </div>
+            <div class="status-card muted" id="calendar-status">
+              Use this page to manage project dates and creator availability in one place.
+            </div>
+          </section>
+
+          <section class="panel section-card app-screen" id="assets-section" data-screen="assets">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Creator Delivery</p>
+                <h2>Upload packages and deliver to clients</h2>
+              </div>
+            </div>
+            <input id="asset-upload-input" type="file" multiple class="is-hidden" />
+            <div class="delivery-workspace">
+              <aside class="delivery-sidebar">
+                <div class="delivery-filter-bar">
+                  <button class="delivery-filter is-active" id="delivery-upcoming-button" type="button">Upcoming</button>
+                  <button class="delivery-filter" id="delivery-past-button" type="button">Past</button>
+                </div>
+                <div class="delivery-queue" id="delivery-queue"></div>
+              </aside>
+
+              <section class="delivery-main">
+                <div class="delivery-header-bar">
+                  <h3 id="delivery-project-title">Select a delivery</h3>
+                  <div class="delivery-tabs">
+                    <button class="delivery-tab is-active" id="delivery-tab-details" type="button">Details</button>
+                    <button class="delivery-tab" id="delivery-tab-media" type="button">Media Upload</button>
+                  </div>
+                </div>
+
+                <div class="delivery-actions">
+                  <button class="secondary-button" id="delivery-upload-button" type="button">Upload more files</button>
+                  <button class="primary-button" id="delivery-submit-button" type="button">Submit package</button>
+                </div>
+
+                <div class="status-card muted" id="asset-upload-status">
+                  Uploads are staged locally in this demo so you can preview a creator delivery flow.
+                </div>
+
+                <div class="delivery-detail-grid" id="delivery-detail-grid"></div>
+                <div class="delivery-media-groups" id="delivery-media-groups"></div>
+              </section>
+            </div>
+
+            <div class="asset-list" id="asset-list"></div>
+          </section>
+
+          <section class="panel section-card chat-card app-screen" id="chats-section" data-screen="chats">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Private chats</p>
+                <h2>Direct messages with your team</h2>
+              </div>
+            </div>
+
+            <div class="dm-workspace">
+              <aside class="dm-sidebar">
+                <div class="forum-meta">
+                  <strong>Private messages</strong>
+                  <p>Contact editors, photographers, videographers, and internal team members one-to-one.</p>
+                </div>
+                <div class="dm-inbox" id="dm-inbox"></div>
+              </aside>
+
+              <section class="dm-main">
+                <div class="dm-header">
+                  <strong id="dm-title">Select a team member</strong>
+                  <span id="dm-subtitle">Start a private conversation from a profile or inbox.</span>
+                </div>
+                <div class="dm-thread" id="dm-thread">
+                  Choose a team member to open a direct message thread.
+                </div>
+                <form class="chat-form" id="dm-form">
+                  <label>
+                    Message
+                    <textarea id="dm-message" rows="3" placeholder="Send a private note, edit request, or update"></textarea>
+                  </label>
+                  <button class="secondary-button" type="submit">Send private message</button>
+                </form>
+              </section>
+            </div>
+          </section>
+
+          <section class="panel section-card chat-card app-screen" id="messages-section" data-screen="messages">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Forum</p>
+                <h2>Team forum and delivery thread</h2>
+              </div>
+            </div>
+
+            <div class="forum-shell">
+              <div class="forum-meta">
+                <strong id="forum-title">Select a project forum</strong>
+                <p id="forum-subtitle">Your booked creators and internal team will appear here once a project is selected.</p>
+              </div>
+              <div class="forum-member-row" id="forum-member-row"></div>
+            </div>
+
+            <div id="chat-thread" class="chat-thread empty-state">
+              Project chat appears here once a campaign is selected.
+            </div>
+
+            <form id="chat-form" class="chat-form">
+              <label>
+                Sender
+                <select id="chat-sender"></select>
+              </label>
+              <label>
+                Message
+                <textarea id="chat-message" rows="3" placeholder="Drop a handoff note, revision request, or client comment"></textarea>
+              </label>
+              <button class="secondary-button" type="submit">Send to thread</button>
+            </form>
+          </section>
+          </main>
+        </div>
+      </div>
+
+      <nav class="mobile-nav panel">
+        <button class="mobile-nav-link nav-link is-active" data-screen="dashboard" type="button">
+          <span class="mobile-nav-icon">⌂</span>
+          <span class="mobile-nav-label">Home</span>
+        </button>
+        <button class="mobile-nav-link nav-link" data-screen="bookings" type="button">
+          <span class="mobile-nav-icon">◫</span>
+          <span class="mobile-nav-label">Book</span>
+        </button>
+        <button class="mobile-nav-link nav-link" data-screen="projects" type="button">
+          <span class="mobile-nav-icon">▣</span>
+          <span class="mobile-nav-label">Projects</span>
+        </button>
+        <button class="mobile-nav-link nav-link" data-screen="chats" type="button">
+          <span class="mobile-nav-icon">◎</span>
+          <span class="mobile-nav-label">Chats</span>
+        </button>
+        <button class="mobile-nav-link nav-link" data-screen="teams" type="button">
+          <span class="mobile-nav-icon">☰</span>
+          <span class="mobile-nav-label">Studio</span>
+        </button>
+      </nav>
+    </div>
+
+    <template id="project-card-template">
+      <button class="project-card" type="button">
+        <div class="project-card-top">
+          <span class="project-priority"></span>
+          <span class="project-progress"></span>
+        </div>
+        <h3 class="project-title"></h3>
+        <p class="project-client"></p>
+        <p class="project-meta"></p>
+      </button>
+    </template>
+
+    <template id="team-card-template">
+      <article class="team-card">
+        <div class="team-card-head">
+          <div class="profile-head">
+            <img class="profile-photo team-photo" alt="" />
+            <div>
+            <h3 class="team-name"></h3>
+            <p class="team-role"></p>
+            </div>
+          </div>
+          <span class="team-status"></span>
+        </div>
+        <p class="team-skills"></p>
+        <div class="load-meter">
+          <span class="load-bar"></span>
+        </div>
+        <p class="team-load"></p>
+        <div class="card-actions">
+          <button class="ghost-button team-message" type="button">Message</button>
+        </div>
+      </article>
+    </template>
+
+    <template id="recommendation-template">
+      <article class="recommendation-card">
+        <div class="recommendation-top">
+          <div>
+            <h3 class="recommendation-name"></h3>
+            <p class="recommendation-role"></p>
+          </div>
+          <strong class="recommendation-score"></strong>
+        </div>
+        <p class="recommendation-notes"></p>
+        <div class="card-actions">
+          <button class="ghost-button recommendation-message" type="button">Inquire</button>
+          <button class="ghost-button recommendation-assign" type="button">Assign editor</button>
+        </div>
+      </article>
+    </template>
+
+    <template id="chat-message-template">
+      <article class="chat-message">
+        <div class="chat-message-head">
+          <div class="profile-head">
+            <img class="profile-photo chat-photo" alt="" />
+            <strong class="chat-author"></strong>
+          </div>
+          <span class="chat-time"></span>
+        </div>
+        <p class="chat-body"></p>
+      </article>
+    </template>
+
+    <template id="talent-card-template">
+      <article class="talent-card">
+        <div class="talent-card-head">
+          <div class="profile-head">
+            <img class="profile-photo talent-photo" alt="" />
+            <div>
+            <p class="eyebrow talent-category"></p>
+            <h3 class="talent-name"></h3>
+            </div>
+          </div>
+          <span class="talent-price"></span>
+        </div>
+        <p class="talent-bio"></p>
+        <div class="talent-tags"></div>
+        <div class="talent-meta">
+          <span class="talent-location"></span>
+          <span class="talent-rating"></span>
+        </div>
+        <div class="talent-availability"></div>
+        <div class="card-actions">
+          <button class="ghost-button talent-message" type="button">Inquire</button>
+          <button class="secondary-button talent-book" type="button">Add to team</button>
+        </div>
+      </article>
+    </template>
+
+    <div class="profile-modal is-hidden" id="profile-modal">
+      <div class="profile-modal-backdrop" id="profile-backdrop"></div>
+      <section class="profile-sheet panel">
+        <button class="ghost-button profile-close" id="profile-close" type="button">Close</button>
+        <div class="profile-sheet-head">
+          <div class="profile-head profile-head-large">
+            <img class="profile-photo profile-sheet-photo" id="profile-sheet-photo" alt="" />
+            <div>
+              <p class="eyebrow" id="profile-sheet-role"></p>
+              <h2 id="profile-sheet-name"></h2>
+              <p class="profile-sheet-meta" id="profile-sheet-meta"></p>
+            </div>
+          </div>
+          <div class="profile-stats" id="profile-stats"></div>
+        </div>
+        <p class="profile-sheet-bio" id="profile-sheet-bio"></p>
+        <div class="project-tags" id="profile-sheet-tags"></div>
+        <div class="availability-panel">
+          <p class="eyebrow">Availability</p>
+          <strong id="profile-availability-summary"></strong>
+          <div class="project-tags" id="profile-availability-days"></div>
+        </div>
+        <div class="profile-actions">
+          <button class="primary-button" id="profile-book-button" type="button">Book this person</button>
+          <button class="secondary-button" id="profile-message-button" type="button">Message privately</button>
+          <div class="status-card muted" id="profile-book-status">
+            Select a project, then book this creator directly from their profile.
+          </div>
+        </div>
+        <div class="profile-gallery" id="profile-gallery"></div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

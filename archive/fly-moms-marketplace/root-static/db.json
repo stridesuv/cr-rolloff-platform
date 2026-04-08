@@ -1,0 +1,575 @@
+{
+  "organizations": [
+    {
+      "id": "org-micro-mgmt",
+      "name": "Micro Mgmt",
+      "plan": "Agency Pro",
+      "vertical": "Social media marketing"
+    },
+    {
+      "id": "org-nova-skin",
+      "name": "Nova Skin",
+      "plan": "Client Portal",
+      "vertical": "Beauty"
+    }
+  ],
+  "users": [
+    {
+      "id": "user-mm-admin",
+      "organizationId": "org-micro-mgmt",
+      "name": "Avery Stone",
+      "role": "Admin",
+      "photo": "https://i.pravatar.cc/200?img=11",
+      "location": "New York",
+      "status": "Available",
+      "capacityHours": 35,
+      "loadPercent": 58,
+      "skills": [
+        "SaaS Ops",
+        "Approvals",
+        "Client Growth"
+      ]
+    },
+    {
+      "id": "user-mm-strategy",
+      "organizationId": "org-micro-mgmt",
+      "name": "Maya Brooks",
+      "role": "Strategist",
+      "photo": "https://i.pravatar.cc/200?img=5",
+      "location": "New York",
+      "status": "Available",
+      "capacityHours": 35,
+      "loadPercent": 62,
+      "skills": [
+        "Launch Planning",
+        "Client Strategy",
+        "Approvals"
+      ]
+    },
+    {
+      "id": "user-mm-editor-1",
+      "organizationId": "org-micro-mgmt",
+      "name": "Jalen Ortiz",
+      "role": "Editor",
+      "photo": "https://i.pravatar.cc/200?img=14",
+      "location": "Atlanta",
+      "status": "Available",
+      "capacityHours": 40,
+      "loadPercent": 54,
+      "skills": [
+        "TikTok",
+        "UGC",
+        "Fast Turnarounds",
+        "Ads"
+      ]
+    },
+    {
+      "id": "user-mm-editor-2",
+      "organizationId": "org-micro-mgmt",
+      "name": "Sofia Kim",
+      "role": "Editor",
+      "photo": "https://i.pravatar.cc/200?img=32",
+      "location": "Los Angeles",
+      "status": "Focused",
+      "capacityHours": 40,
+      "loadPercent": 78,
+      "skills": [
+        "Instagram Reels",
+        "Storytelling",
+        "Color",
+        "Lifestyle"
+      ]
+    },
+    {
+      "id": "user-mm-producer",
+      "organizationId": "org-micro-mgmt",
+      "name": "Darius Cole",
+      "role": "Producer",
+      "photo": "https://i.pravatar.cc/200?img=15",
+      "location": "Chicago",
+      "status": "Available",
+      "capacityHours": 38,
+      "loadPercent": 49,
+      "skills": [
+        "Shoot Planning",
+        "Crew Ops",
+        "Logistics"
+      ]
+    },
+    {
+      "id": "user-mm-designer",
+      "organizationId": "org-micro-mgmt",
+      "name": "Lena Park",
+      "role": "Designer",
+      "photo": "https://i.pravatar.cc/200?img=47",
+      "location": "Remote",
+      "status": "Available",
+      "capacityHours": 32,
+      "loadPercent": 57,
+      "skills": [
+        "Thumbnails",
+        "Motion Graphics",
+        "Brand Systems"
+      ]
+    },
+    {
+      "id": "user-nova-admin",
+      "organizationId": "org-nova-skin",
+      "name": "Hana Wells",
+      "role": "Admin",
+      "photo": "https://i.pravatar.cc/200?img=20",
+      "location": "Remote",
+      "status": "Available",
+      "capacityHours": 30,
+      "loadPercent": 48,
+      "skills": [
+        "Campaign Ops",
+        "Reviews",
+        "Approvals"
+      ]
+    },
+    {
+      "id": "user-nova-client",
+      "organizationId": "org-nova-skin",
+      "name": "Lia Chen",
+      "role": "Client",
+      "photo": "https://i.pravatar.cc/200?img=29",
+      "location": "Los Angeles",
+      "status": "Active",
+      "capacityHours": 0,
+      "loadPercent": 0,
+      "clientId": "client-nova",
+      "skills": [
+        "Approvals",
+        "Feedback"
+      ]
+    },
+    {
+      "id": "user-nova-editor",
+      "organizationId": "org-nova-skin",
+      "name": "Noah Price",
+      "role": "Editor",
+      "photo": "https://i.pravatar.cc/200?img=13",
+      "location": "Remote",
+      "status": "Available",
+      "capacityHours": 35,
+      "loadPercent": 44,
+      "skills": [
+        "TikTok",
+        "Short-form",
+        "UGC"
+      ]
+    }
+  ],
+  "talents": [
+    {
+      "id": "talent-1",
+      "name": "Jalen Ortiz",
+      "role": "Editor",
+      "photo": "https://i.pravatar.cc/300?img=14",
+      "location": "Atlanta",
+      "rating": "4.9",
+      "priceLabel": "$450 / day",
+      "status": "Available",
+      "availabilitySummary": "Next opening: Tomorrow afternoon",
+      "availabilityDays": [
+        "Tue",
+        "Wed",
+        "Thu"
+      ],
+      "bio": "Fast-turn short-form editor for paid social, UGC, and clean creator pacing.",
+      "tags": [
+        "TikTok",
+        "UGC",
+        "Fast turnarounds",
+        "Ads"
+      ]
+    },
+    {
+      "id": "talent-2",
+      "name": "Sofia Kim",
+      "role": "Editor",
+      "photo": "https://i.pravatar.cc/300?img=32",
+      "location": "Los Angeles",
+      "rating": "4.8",
+      "priceLabel": "$650 / day",
+      "status": "Available",
+      "availabilitySummary": "Next opening: Friday morning",
+      "availabilityDays": [
+        "Fri",
+        "Sat"
+      ],
+      "bio": "Premium editorial cuts with stronger storytelling, color, and elevated lifestyle polish.",
+      "tags": [
+        "Reels",
+        "Storytelling",
+        "Color",
+        "Lifestyle"
+      ]
+    },
+    {
+      "id": "talent-3",
+      "name": "Miles Carter",
+      "role": "Videographer",
+      "photo": "https://i.pravatar.cc/300?img=16",
+      "location": "New York",
+      "rating": "5.0",
+      "priceLabel": "$900 / shoot",
+      "status": "Available",
+      "availabilitySummary": "Next opening: Wednesday shoot day",
+      "availabilityDays": [
+        "Wed",
+        "Thu",
+        "Sun"
+      ],
+      "bio": "Brand videographer for launch days, retail activations, creator shoots, and founder content.",
+      "tags": [
+        "Launch shoots",
+        "Retail",
+        "Brand",
+        "Vertical video"
+      ]
+    },
+    {
+      "id": "talent-4",
+      "name": "Amara Lewis",
+      "role": "Photographer",
+      "photo": "https://i.pravatar.cc/300?img=44",
+      "location": "Miami",
+      "rating": "4.9",
+      "priceLabel": "$800 / shoot",
+      "status": "Available",
+      "availabilitySummary": "Next opening: Thursday afternoon",
+      "availabilityDays": [
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "bio": "Lifestyle photographer who makes social-first product stories feel polished but still native.",
+      "tags": [
+        "Lifestyle",
+        "Products",
+        "Campaign selects",
+        "Social"
+      ]
+    },
+    {
+      "id": "talent-5",
+      "name": "Noah Price",
+      "role": "Editor",
+      "photo": "https://i.pravatar.cc/300?img=13",
+      "location": "Remote",
+      "rating": "4.7",
+      "priceLabel": "$400 / day",
+      "status": "Available",
+      "availabilitySummary": "Next opening: Today after 3 PM",
+      "availabilityDays": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu"
+      ],
+      "bio": "Quick-cut editor for ad variants, founder hooks, and platform-native revisions.",
+      "tags": [
+        "TikTok",
+        "Short-form",
+        "Ads",
+        "Founders"
+      ]
+    },
+    {
+      "id": "talent-6",
+      "name": "Renee Park",
+      "role": "Videographer",
+      "photo": "https://i.pravatar.cc/300?img=25",
+      "location": "Chicago",
+      "rating": "4.8",
+      "priceLabel": "$950 / shoot",
+      "status": "Available",
+      "availabilitySummary": "Next opening: Weekend production slot",
+      "availabilityDays": [
+        "Sat",
+        "Sun"
+      ],
+      "bio": "Event and brand videographer with a warm documentary look built for social snippets.",
+      "tags": [
+        "Events",
+        "Brand docs",
+        "Interviews",
+        "Recaps"
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "id": "client-1",
+      "organizationId": "org-micro-mgmt",
+      "name": "Nova Skin",
+      "industry": "Beauty",
+      "retainer": "Growth retainer"
+    },
+    {
+      "id": "client-2",
+      "organizationId": "org-micro-mgmt",
+      "name": "Peak Motion",
+      "industry": "Fitness",
+      "retainer": "Launch sprint"
+    },
+    {
+      "id": "client-3",
+      "organizationId": "org-micro-mgmt",
+      "name": "Harbor Homes",
+      "industry": "Real Estate",
+      "retainer": "Always-on content"
+    },
+    {
+      "id": "client-nova",
+      "organizationId": "org-nova-skin",
+      "name": "Nova Skin Internal",
+      "industry": "Beauty",
+      "retainer": "Brand team"
+    }
+  ],
+  "projects": [
+    {
+      "id": "project-1",
+      "organizationId": "org-micro-mgmt",
+      "clientId": "client-1",
+      "title": "Nova Skin spring serum creator pack",
+      "platform": "TikTok",
+      "dueDate": "2026-03-29",
+      "priority": "High",
+      "deliverables": "8 TikToks, 6 cutdowns",
+      "brief": "Build a fast-moving creator package that highlights texture, before and after storytelling, and CTA-ready product hooks for paid and organic distribution.",
+      "budget": 7200,
+      "stage": "review",
+      "progress": 100,
+      "assigneeIds": [
+        "user-mm-strategy"
+      ],
+      "editorId": "user-mm-editor-1",
+      "serviceNeeds": [
+        "Editor",
+        "Videographer"
+      ],
+      "talentSelections": [
+        "talent-1",
+        "talent-3",
+        "talent-6",
+        "talent-5",
+        "talent-2"
+      ],
+      "schedule": {
+        "shootDate": "2026-03-26",
+        "editDate": "2026-03-27",
+        "reviewDate": "2026-03-28"
+      },
+      "assets": [
+        {
+          "id": "asset-1",
+          "name": "serum-shot-list.pdf",
+          "type": "application/pdf",
+          "sizeLabel": "420 KB"
+        },
+        {
+          "id": "asset-2",
+          "name": "creator-footage-selects.zip",
+          "type": "application/zip",
+          "sizeLabel": "1.8 MB"
+        }
+      ],
+      "createdAt": "2026-03-23T14:00:00.000Z"
+    },
+    {
+      "id": "project-2",
+      "organizationId": "org-micro-mgmt",
+      "clientId": "client-2",
+      "title": "Peak Motion trainer launch week",
+      "platform": "Instagram Reels",
+      "dueDate": "2026-04-02",
+      "priority": "Medium",
+      "deliverables": "5 reels, 10 story cutdowns",
+      "brief": "Coordinate a launch week series with hero edits, teaser stories, and punchy supers that feel premium but still native to fitness creators.",
+      "budget": 5400,
+      "stage": "review",
+      "progress": 90,
+      "assigneeIds": [
+        "user-mm-producer"
+      ],
+      "editorId": "user-mm-editor-2",
+      "serviceNeeds": [
+        "Editor",
+        "Photographer"
+      ],
+      "talentSelections": [
+        "talent-2",
+        "talent-4"
+      ],
+      "schedule": {
+        "shootDate": "2026-03-30",
+        "editDate": "2026-03-31",
+        "reviewDate": "2026-04-01"
+      },
+      "assets": [],
+      "createdAt": "2026-03-22T16:15:00.000Z"
+    },
+    {
+      "id": "project-3",
+      "organizationId": "org-micro-mgmt",
+      "clientId": "client-3",
+      "title": "Harbor Homes listing day content system",
+      "platform": "Multi-platform",
+      "dueDate": "2026-04-05",
+      "priority": "Low",
+      "deliverables": "3 walkthrough videos, 12 vertical clips",
+      "brief": "Set up a repeatable listing-content kit for real estate launches with room reveals, neighborhood snippets, and agent-led hooks.",
+      "budget": 4800,
+      "stage": "incoming",
+      "progress": 10,
+      "assigneeIds": [],
+      "editorId": "",
+      "serviceNeeds": [
+        "Videographer",
+        "Photographer"
+      ],
+      "talentSelections": [],
+      "schedule": {
+        "shootDate": "2026-04-02",
+        "editDate": "2026-04-03",
+        "reviewDate": "2026-04-04"
+      },
+      "assets": [],
+      "createdAt": "2026-03-24T09:30:00.000Z"
+    },
+    {
+      "id": "project-nova-1",
+      "organizationId": "org-nova-skin",
+      "clientId": "client-nova",
+      "title": "Founder story ad refresh",
+      "platform": "TikTok",
+      "dueDate": "2026-03-31",
+      "priority": "High",
+      "deliverables": "4 edits, 6 hook variants",
+      "brief": "Refresh the founder ad package with stronger first-three-second hooks and paid-safe product framing.",
+      "budget": 3600,
+      "stage": "review",
+      "progress": 80,
+      "assigneeIds": [
+        "user-nova-admin"
+      ],
+      "editorId": "user-nova-editor",
+      "serviceNeeds": [
+        "Editor"
+      ],
+      "talentSelections": [
+        "talent-5",
+        "talent-3"
+      ],
+      "schedule": {
+        "shootDate": "2026-03-27",
+        "editDate": "2026-03-28",
+        "reviewDate": "2026-03-30"
+      },
+      "assets": [
+        {
+          "id": "asset-3",
+          "name": "founder-cta-notes.txt",
+          "type": "text/plain",
+          "sizeLabel": "12 KB"
+        }
+      ],
+      "createdAt": "2026-03-24T11:00:00.000Z"
+    },
+    {
+      "id": "project-nova-2",
+      "organizationId": "org-nova-skin",
+      "clientId": "client-nova",
+      "title": "Retail shelf education reels",
+      "platform": "Instagram Reels",
+      "dueDate": "2026-04-03",
+      "priority": "Medium",
+      "deliverables": "3 reels, 5 cutdowns",
+      "brief": "Package retail education clips for the brand team and surface status clearly inside the client portal.",
+      "budget": 3000,
+      "stage": "editing",
+      "progress": 55,
+      "assigneeIds": [
+        "user-nova-admin"
+      ],
+      "editorId": "user-nova-editor",
+      "serviceNeeds": [
+        "Editor",
+        "Videographer"
+      ],
+      "talentSelections": [
+        "talent-5",
+        "talent-6"
+      ],
+      "schedule": {
+        "shootDate": "2026-03-29",
+        "editDate": "2026-04-01",
+        "reviewDate": "2026-04-02"
+      },
+      "assets": [],
+      "createdAt": "2026-03-25T10:00:00.000Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "message-1",
+      "organizationId": "org-micro-mgmt",
+      "projectId": "project-1",
+      "senderId": "user-mm-strategy",
+      "body": "Client approved the serum claims list. We can finalize hooks 2, 4, and 7 for export.",
+      "createdAt": "2026-03-24T15:10:00.000Z"
+    },
+    {
+      "id": "message-2",
+      "organizationId": "org-micro-mgmt",
+      "projectId": "project-1",
+      "senderId": "user-mm-editor-1",
+      "body": "I have three edits rendered. Uploading the paid-safe versions next and then I will tag the team for QA.",
+      "createdAt": "2026-03-24T16:30:00.000Z"
+    },
+    {
+      "id": "message-3",
+      "organizationId": "org-micro-mgmt",
+      "projectId": "project-2",
+      "senderId": "user-mm-producer",
+      "body": "Shoot schedule is locked for Thursday. Need lower-third direction before I hand off the brief to post.",
+      "createdAt": "2026-03-24T18:00:00.000Z"
+    },
+    {
+      "id": "message-4",
+      "organizationId": "org-nova-skin",
+      "projectId": "project-nova-1",
+      "senderId": "user-nova-admin",
+      "body": "The paid team requested one more CTA-safe ending before final sign-off.",
+      "createdAt": "2026-03-25T12:00:00.000Z"
+    },
+    {
+      "id": "message-5",
+      "organizationId": "org-nova-skin",
+      "projectId": "project-nova-1",
+      "senderId": "user-nova-client",
+      "body": "Please keep the softer founder intro. The brand team liked that version best.",
+      "createdAt": "2026-03-25T13:20:00.000Z"
+    },
+    {
+      "id": "875fface-8f2a-4b9f-8c75-8d9c1b2d52c4",
+      "organizationId": "org-micro-mgmt",
+      "projectId": "project-2",
+      "senderId": "user-mm-admin",
+      "body": "Delivery package submitted for client review with 1 uploaded file groups.",
+      "createdAt": "2026-03-26T17:23:57.922939Z"
+    },
+    {
+      "id": "4e77ea59-f783-4489-809d-56cbb7dff73e",
+      "organizationId": "org-micro-mgmt",
+      "projectId": "project-1",
+      "senderId": "user-mm-admin",
+      "body": "Delivery package submitted for client review with 2 uploaded file groups.",
+      "createdAt": "2026-03-27T02:56:43.443405Z"
+    }
+  ]
+}

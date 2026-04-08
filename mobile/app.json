@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "StRide",
+    "slug": "stride-mobile",
+    "scheme": "stride",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.stride.app"
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

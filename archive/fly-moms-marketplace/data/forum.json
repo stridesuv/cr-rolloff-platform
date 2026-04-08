@@ -1,0 +1,66 @@
+{
+  "topics": [
+    {
+      "id": "topic-mom-life",
+      "slug": "mom-life-hacks",
+      "title": "Mom life hacks",
+      "description": "Shortcuts, routines, easy wins, and real-life advice.",
+      "threads": [
+        {
+          "id": "thread-morning-routine",
+          "author": "Nia",
+          "title": "What helps you get out the door on busy mornings?",
+          "body": "I need simple ideas that work for school mornings and errands without everything feeling rushed.",
+          "createdAt": "2026-03-30T14:20:00.000Z",
+          "replies": [
+            {
+              "id": "reply-morning-1",
+              "author": "Jade",
+              "body": "Packing snacks and outfits the night before saves me every time.",
+              "createdAt": "2026-03-30T15:05:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "topic-beauty",
+      "slug": "beauty-style-finds",
+      "title": "Beauty, style, and finds",
+      "description": "Favorite products, outfit ideas, deals, and hot picks.",
+      "threads": [
+        {
+          "id": "thread-lip-gloss",
+          "author": "Mimi",
+          "title": "Best lip gloss that actually lasts?",
+          "body": "I want shine without having to reapply every five minutes. What are yall using?",
+          "createdAt": "2026-03-29T18:10:00.000Z",
+          "replies": [
+            {
+              "id": "reply-lip-1",
+              "author": "Tee",
+              "body": "Layering gloss over a lip oil has been working for me.",
+              "createdAt": "2026-03-29T18:44:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "topic-business",
+      "slug": "business-talk",
+      "title": "Business talk",
+      "description": "Launch questions, marketing talk, and brand building conversations.",
+      "threads": [
+        {
+          "id": "thread-launch-help",
+          "author": "Rae",
+          "title": "What should I post before a product launch?",
+          "body": "Trying to keep things simple and build hype without overdoing it. Any ideas?",
+          "createdAt": "2026-03-28T12:00:00.000Z",
+          "replies": []
+        }
+      ]
+    }
+  ]
+}

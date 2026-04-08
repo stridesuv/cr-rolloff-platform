@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "passTypeIdentifier": "pass.com.yourstudio.member",
+  "serialNumber": "HR-10284",
+  "teamIdentifier": "TEAMID1234",
+  "organizationName": "House Reserve",
+  "description": "House Reserve studio membership card",
+  "logoText": "House Reserve",
+  "foregroundColor": "rgb(248, 243, 235)",
+  "backgroundColor": "rgb(24, 49, 43)",
+  "labelColor": "rgb(203, 191, 177)",
+  "sharingProhibited": true,
+  "generic": {
+    "primaryFields": [
+      {
+        "key": "member",
+        "label": "Member",
+        "value": "Avery Stone"
+      }
+    ],
+    "secondaryFields": [
+      {
+        "key": "status",
+        "label": "Status",
+        "value": "Active"
+      },
+      {
+        "key": "tier",
+        "label": "Tier",
+        "value": "Founding"
+      }
+    ],
+    "auxiliaryFields": [
+      {
+        "key": "access",
+        "label": "Access",
+        "value": "All studios + conference rooms"
+      }
+    ],
+    "backFields": [
+      {
+        "key": "support",
+        "label": "Support",
+        "value": "members@housereserve.example"
+      },
+      {
+        "key": "booking",
+        "label": "Booking policy",
+        "value": "Studios and rooms may be reserved in hourly increments."
+      }
+    ]
+  },
+  "barcodes": [
+    {
+      "message": "member:HR-10284",
+      "format": "PKBarcodeFormatQR",
+      "messageEncoding": "iso-8859-1"
+    }
+  ],
+  "nfc": {
+    "message": "member:HR-10284",
+    "encryptionPublicKey": "REPLACE_WITH_BASE64_PUBLIC_KEY",
+    "requiresAuthentication": true
+  }
+}
